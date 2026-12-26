@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141b3f">
+<title>Fenzi's Space Adventure</title>
+<meta name="description" content="Book 2: Fenzi's Space Adventure, The Lost Constellation. Press play to hear Fenzi. Sniff, Seek, Discover!">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='27' cy='27' r='16' fill='none' stroke='%23f7b32b' stroke-width='7'/%3E%3Cline x1='39' y1='39' x2='55' y2='55' stroke='%23f7b32b' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --night:#141b3f;
+    --night-dark:#0b1029;
+    --cream:#fffaf0;
+    --ink:#1b2340;
+    --leaf:#2b3a76;
+    --sun:#f7b32b;
+    --sun-dark:#d99512;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(1.5px 1.5px at 12% 14%, #fff 0 40%, transparent 60%),
+      radial-gradient(1.5px 1.5px at 82% 9%, #ffe9a8 0 40%, transparent 60%),
+      radial-gradient(2px 2px at 68% 22%, #fff 0 40%, transparent 60%),
+      radial-gradient(1.5px 1.5px at 28% 32%, #fff 0 40%, transparent 60%),
+      radial-gradient(1.5px 1.5px at 90% 38%, #ffe9a8 0 40%, transparent 60%),
+      radial-gradient(1.5px 1.5px at 6% 52%, #fff 0 40%, transparent 60%),
+      radial-gradient(2px 2px at 74% 64%, #fff 0 40%, transparent 60%),
+      radial-gradient(1.5px 1.5px at 20% 76%, #ffe9a8 0 40%, transparent 60%),
+      radial-gradient(1.5px 1.5px at 88% 84%, #fff 0 40%, transparent 60%),
+      radial-gradient(1.5px 1.5px at 40% 92%, #fff 0 40%, transparent 60%),
+      linear-gradient(170deg,#22305e 0%,#141b3f 45%,#0b1029 100%);
+    background-repeat:no-repeat;
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px 16px 32px;
+    -webkit-text-size-adjust:100%;
+  }
+  main{
+    width:100%;
+    max-width:560px;
+    background:var(--cream);
+    border-radius:28px;
+    padding:clamp(24px,6vw,40px) clamp(20px,5vw,36px) clamp(26px,6vw,38px);
+    box-shadow:0 18px 40px rgba(0,0,0,.38);
+    text-align:center;
+  }
+  .mark{
+    width:clamp(46px,12vw,58px);
+    height:auto;
+    display:block;
+    margin:0 auto 10px;
+  }
+  .eyebrow{
+    font-size:clamp(11px,3vw,13px);
+    font-weight:800;
+    letter-spacing:1.6px;
+    text-transform:uppercase;
+    color:var(--sun-dark);
+    margin:0 0 8px;
+  }
+  h1{
+    font-size:clamp(27px,7.6vw,40px);
+    line-height:1.12;
+    margin:0 0 8px;
+    color:var(--leaf);
+    letter-spacing:-.5px;
+  }
+  .subtitle{
+    font-size:clamp(16px,4.4vw,20px);
+    font-weight:800;
+    color:var(--sun-dark);
+    margin:0 0 6px;
+    letter-spacing:.3px;
+  }
+  .tagline{
+    font-size:clamp(13px,3.6vw,15px);
+    font-weight:800;
+    color:var(--leaf);
+    margin:0 0 16px;
+    letter-spacing:1.2px;
+    text-transform:uppercase;
+    opacity:.75;
+  }
+  .blurb{
+    font-size:clamp(16px,4.3vw,19px);
+    line-height:1.55;
+    margin:0 0 24px;
+  }
+  .player{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:14px;
+    margin:0 0 26px;
+  }
+  #playBtn{
+    -webkit-appearance:none;
+    appearance:none;
+    border:0;
+    cursor:pointer;
+    width:clamp(132px,36vw,160px);
+    height:clamp(132px,36vw,160px);
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#ffd166 0%,var(--sun) 55%,var(--sun-dark) 100%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 10px 0 #b87d0a,0 16px 26px rgba(0,0,0,.22);
+    transition:transform .08s ease,box-shadow .08s ease;
+    padding:0;
+  }
+  #playBtn:active{transform:translateY(5px);box-shadow:0 5px 0 #b87d0a,0 8px 14px rgba(0,0,0,.2)}
+  #playBtn:focus-visible{outline:4px solid var(--leaf);outline-offset:6px}
+  .icon-play{
+    display:block;
+    width:0;height:0;
+    border-style:solid;
+    border-width:30px 0 30px 48px;
+    border-color:transparent transparent transparent #2b1d00;
+    margin-left:12px;
+  }
+  .icon-pause{
+    display:none;
+    width:16px;height:52px;
+    background:#2b1d00;
+    box-shadow:26px 0 0 #2b1d00;
+    margin-right:26px;
+  }
+  #playBtn[data-state="pause"] .icon-play{display:none}
+  #playBtn[data-state="pause"] .icon-pause{display:block}
+  .hint{
+    font-size:clamp(15px,4vw,18px);
+    font-weight:600;
+    color:var(--leaf);
+    margin:0;
+  }
+  .said{
+    text-align:left;
+    background:#ffffff;
+    border:2px dashed #d3d9ee;
+    border-radius:18px;
+    padding:18px 18px 20px;
+    margin:0;
+  }
+  .said h2{
+    font-size:clamp(13px,3.4vw,14px);
+    text-transform:uppercase;
+    letter-spacing:1.4px;
+    color:var(--leaf);
+    margin:0 0 10px;
+    font-weight:800;
+  }
+  .said p{
+    margin:0;
+    font-size:clamp(16px,4.3vw,19px);
+    line-height:1.65;
+  }
+  footer{
+    margin:24px 0 0;
+    font-size:13px;
+    color:#6d7492;
+  }
+  @media (prefers-reduced-motion:reduce){
+    #playBtn{transition:none}
+  }
+</style>
+</head>
+<body>
+<main>
+  <svg class="mark" viewBox="0 0 64 64" role="img" aria-label="Magnifying glass">
+    <circle cx="27" cy="27" r="16" fill="none" stroke="#2b3a76" stroke-width="6"/>
+    <line x1="39" y1="39" x2="55" y2="55" stroke="#2b3a76" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="27" cy="27" r="7" fill="#f7b32b" opacity="0.4"/>
+  </svg>
+
+  <p class="eyebrow">Book 2</p>
+  <h1>Fenzi's Space Adventure</h1>
+  <p class="subtitle">The Lost Constellation</p>
+  <p class="tagline">Sniff, Seek, Discover!</p>
+
+  <p class="blurb">Ten stars have gone missing, and the night sky needs them back. Help Fenzi find them all and light up the dark.</p>
+
+  <div class="player">
+    <button id="playBtn" type="button" data-state="play" aria-label="Play Fenzi's voice">
+      <span class="icon-play" aria-hidden="true"></span>
+      <span class="icon-pause" aria-hidden="true"></span>
+    </button>
+    <p class="hint" id="hint">Press play to hear Fenzi</p>
+  </div>
+
+  <div class="said">
+    <h2>What Fenzi says</h2>
+    <p>&ldquo;Hi! I&rsquo;m Fenzi. I&rsquo;m a little fox with a very big nose for adventure.&rdquo;</p>
+  </div>
+
+  <footer>&copy; 2026 Fenzi Books</footer>
+
+  <audio id="fenziAudio" src="fenzi.mp3" preload="metadata"></audio>
+  <noscript>
+    <p><audio controls src="fenzi.mp3"></audio></p>
+  </noscript>
+</main>
+<script>
+(function(){
+  var audio = document.getElementById('fenziAudio');
+  var btn = document.getElementById('playBtn');
+  var hint = document.getElementById('hint');
+
+  function paint(playing){
+    btn.setAttribute('data-state', playing ? 'pause' : 'play');
+    btn.setAttribute('aria-label', playing ? "Pause Fenzi's voice" : "Play Fenzi's voice");
+    hint.textContent = playing ? 'Fenzi is talking...' : 'Press play to hear Fenzi';
+  }
+
+  btn.addEventListener('click', function(){
+    if (audio.paused || audio.ended) {
+      var p = audio.play();
+      if (p && p.catch) { p.catch(function(){ hint.textContent = 'Tap play once more to start'; }); }
+    } else {
+      audio.pause();
+    }
+  });
+
+  audio.addEventListener('play', function(){ paint(true); });
+  audio.addEventListener('pause', function(){ paint(false); });
+  audio.addEventListener('ended', function(){ audio.currentTime = 0; paint(false); });
+})();
+</script>
+</body>
+</html>
